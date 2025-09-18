@@ -239,6 +239,19 @@ function setupInteractions() {
 
 // Random events that happen occasionally
 function startRandomEvents() {
+    // Random obsession updates - more frequent
+    setInterval(() => {
+        const obsessionEl = document.getElementById('obsession');
+        if (obsessionEl) {
+            const newObsession = obsessions[Math.floor(Math.random() * obsessions.length)];
+            obsessionEl.style.opacity = '0';
+            setTimeout(() => {
+                obsessionEl.textContent = newObsession;
+                obsessionEl.style.opacity = '1';
+            }, 300);
+        }
+    }, 5000); // Every 5 seconds
+
     // Random bio updates
     setInterval(() => {
         const bioVariations = [
